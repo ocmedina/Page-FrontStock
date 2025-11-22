@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { CheckCircle } from "lucide-react";
+
 export default function Benefits() {
   return (
     <section className="py-20 overflow-hidden">
@@ -28,19 +31,7 @@ export default function Benefits() {
               ].map((item, index) => (
                 <li key={index} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
+                    <CheckCircle className="w-4 h-4" />
                   </div>
                   <span className="text-slate-700">{item}</span>
                 </li>
@@ -51,9 +42,11 @@ export default function Benefits() {
           <div className="lg:w-1/2 relative animate-fade-in-up delay-200">
             <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-2xl opacity-20 blur-2xl"></div>
             <div className="relative bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
-              <img
+              <Image
                 src="/images/Productos.png"
                 alt="Control de Inventario FrontStock"
+                width={600}
+                height={400}
                 className="w-full h-auto"
               />
             </div>
@@ -86,19 +79,7 @@ export default function Benefits() {
               ].map((item, index) => (
                 <li key={index} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
+                    <CheckCircle className="w-4 h-4" />
                   </div>
                   <span className="text-slate-700">{item}</span>
                 </li>
@@ -109,9 +90,11 @@ export default function Benefits() {
           <div className="lg:w-1/2 relative animate-fade-in-up delay-200">
             <div className="absolute -inset-4 bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-2xl opacity-20 blur-2xl"></div>
             <div className="relative bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
-              <img
-                src="/images/Ventas.png"
+              <Image
+                src="/images/Graficos.png"
                 alt="Análisis de Ventas FrontStock"
+                width={600}
+                height={400}
                 className="w-full h-auto"
               />
             </div>

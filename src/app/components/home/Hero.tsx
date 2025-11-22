@@ -1,4 +1,10 @@
+"use client";
+
+import { useModal } from "../../context/ModalContext";
+
 export default function Hero() {
+  const { openDemoModal } = useModal();
+
   return (
     <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
       {/* Background Elements */}
@@ -33,7 +39,10 @@ export default function Hero() {
             <button className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 hover:-translate-y-1 transition-all duration-300">
               Comenzar Prueba Gratis
             </button>
-            <button className="w-full sm:w-auto px-8 py-4 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:border-indigo-200 hover:bg-indigo-50 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+            <button
+              onClick={openDemoModal}
+              className="w-full sm:w-auto px-8 py-4 bg-white text-slate-700 font-bold rounded-xl border border-slate-200 hover:border-indigo-200 hover:bg-indigo-50 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
+            >
               <svg
                 className="w-5 h-5"
                 fill="none"

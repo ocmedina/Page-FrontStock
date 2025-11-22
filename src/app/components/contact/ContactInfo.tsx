@@ -21,8 +21,7 @@ export default function ContactInfo() {
           </div>
           <div>
             <h3 className="font-bold text-slate-900 mb-1">Email</h3>
-            <p className="text-slate-600">soporte@frontstock.com</p>
-            <p className="text-slate-600">ventas@frontstock.com</p>
+            <p className="text-slate-600">frontio.web@gmail.com</p>
           </div>
         </div>
 
@@ -44,7 +43,7 @@ export default function ContactInfo() {
           </div>
           <div>
             <h3 className="font-bold text-slate-900 mb-1">Teléfono</h3>
-            <p className="text-slate-600">+54 11 1234-5678</p>
+            <p className="text-slate-600">+54 9 2604-407734</p>
             <p className="text-sm text-slate-500">Lun - Vie: 9:00 - 18:00</p>
           </div>
         </div>
@@ -73,7 +72,7 @@ export default function ContactInfo() {
           </div>
           <div>
             <h3 className="font-bold text-slate-900 mb-1">Ubicación</h3>
-            <p className="text-slate-600">Buenos Aires, Argentina</p>
+            <p className="text-slate-600">Mendoza, Argentina</p>
           </div>
         </div>
       </div>

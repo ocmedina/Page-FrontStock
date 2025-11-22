@@ -50,7 +50,7 @@ export default function ContactForm() {
             <option value="">Selecciona una opción</option>
             <option value="sales">Ventas</option>
             <option value="support">Soporte Técnico</option>
-            <option value="partnership">Partnership</option>
+            <option value="demo">Demo</option>
             <option value="other">Otro</option>
           </select>
         </div>
