@@ -106,7 +106,7 @@ export default function AppSection() {
 
           {/* Phone Mockup */}
           <div className="flex-1 relative flex justify-center lg:justify-end w-full">
-            <div className="relative w-full max-w-5xl h-[700px] lg:h-[1000px] animate-float">
+            <div className="relative w-full max-w-5xl h-[400px] md:h-[600px] lg:h-[1000px] animate-float">
               <Image
                 src="/images/APP.png"
                 alt="App Móvil de Reparto"
