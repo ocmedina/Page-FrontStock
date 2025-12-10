@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Facebook, Instagram, Twitter } from "lucide-react";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -28,13 +28,13 @@ export default function Footer() {
                 href="#"
                 className="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-indigo-600 transition-colors"
               >
-                <Facebook className="w-4 h-4" />
+                <FaFacebook className="w-4 h-4" />
               </a>
               <a
                 href="#"
                 className="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-indigo-600 transition-colors"
               >
-                <Instagram className="w-4 h-4" />
+                <FaInstagram className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -53,14 +53,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/precios"
-                  className="text-sm hover:text-indigo-400 transition-colors"
-                >
-                  Precios
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/contacto"
                   className="text-sm hover:text-indigo-400 transition-colors"
                 >
@@ -75,20 +67,20 @@ export default function Footer() {
             <h3 className="text-white font-bold mb-3 text-sm">Soporte</h3>
             <ul className="space-y-2">
               <li>
-                <a
-                  href="/contacto"
+                <Link
+                  href="/ayuda"
                   className="text-sm hover:text-indigo-400 transition-colors"
                 >
                   Centro de Ayuda
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
+                <Link
+                  href="/documentacion"
                   className="text-sm hover:text-indigo-400 transition-colors"
                 >
                   Documentación
-                </a>
+                </Link>
               </li>
               <li>
                 <a

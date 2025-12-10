@@ -1,7 +1,22 @@
+import {
+  HiCash,
+  HiCube,
+  HiUserGroup,
+  HiClipboardList,
+  HiOfficeBuilding,
+  HiChartBar,
+  HiDocumentText,
+  HiLockClosed,
+  HiCog,
+  HiCreditCard,
+  HiCheck
+} from "react-icons/hi";
+
 export default function FeatureList() {
   const features = [
     {
-      category: "💰 Punto de Venta (POS)",
+      category: "Punto de Venta (POS)",
+      icon: <HiCash className="w-6 h-6" />,
       color: "blue",
       items: [
         "Sistema de ventas rápido con múltiples pestañas simultáneas",
@@ -14,7 +29,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "📦 Gestión de Inventario",
+      category: "Gestión de Inventario",
+      icon: <HiCube className="w-6 h-6" />,
       color: "purple",
       items: [
         "Control completo de stock en tiempo real",
@@ -27,7 +43,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "👥 Gestión de Clientes",
+      category: "Gestión de Clientes",
+      icon: <HiUserGroup className="w-6 h-6" />,
       color: "green",
       items: [
         "Fichas completas con información de contacto",
@@ -40,7 +57,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "📋 Sistema de Pedidos",
+      category: "Sistema de Pedidos",
+      icon: <HiClipboardList className="w-6 h-6" />,
       color: "yellow",
       items: [
         "Creación rápida de pedidos",
@@ -53,7 +71,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "🏭 Gestión de Proveedores",
+      category: "Gestión de Proveedores",
+      icon: <HiOfficeBuilding className="w-6 h-6" />,
       color: "red",
       items: [
         "Control de proveedores y sus productos",
@@ -66,7 +85,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "📊 Reportes y Análisis",
+      category: "Reportes y Análisis",
+      icon: <HiChartBar className="w-6 h-6" />,
       color: "indigo",
       items: [
         "Dashboard con métricas clave",
@@ -79,7 +99,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "🧾 Documentación",
+      category: "Documentación",
+      icon: <HiDocumentText className="w-6 h-6" />,
       color: "pink",
       items: [
         "Remitos profesionales en formato A4",
@@ -90,7 +111,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "🔐 Sistema de Usuarios",
+      category: "Sistema de Usuarios",
+      icon: <HiLockClosed className="w-6 h-6" />,
       color: "teal",
       items: [
         "Roles y permisos personalizables",
@@ -101,7 +123,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "⚙️ Configuración",
+      category: "Configuración",
+      icon: <HiCog className="w-6 h-6" />,
       color: "orange",
       items: [
         "Personalización de datos del negocio",
@@ -112,7 +135,8 @@ export default function FeatureList() {
       ],
     },
     {
-      category: "💳 Métodos de Pago Avanzados",
+      category: "Métodos de Pago Avanzados",
+      icon: <HiCreditCard className="w-6 h-6" />,
       color: "cyan",
       items: [
         "Efectivo: Pago tradicional en efectivo",
@@ -132,25 +156,18 @@ export default function FeatureList() {
           key={index}
           className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow"
         >
-          <h2 className="text-3xl font-bold mb-6 text-gray-900">
-            {feature.category}
-          </h2>
+          <div className="flex items-center gap-3 mb-6">
+            <div className={`p-2 rounded-lg bg-${feature.color}-100 text-${feature.color}-600`}>
+              {feature.icon}
+            </div>
+            <h2 className="text-3xl font-bold text-gray-900">
+              {feature.category}
+            </h2>
+          </div>
           <div className="grid md:grid-cols-2 gap-4">
             {feature.items.map((item, itemIndex) => (
               <div key={itemIndex} className="flex items-start gap-3">
-                <svg
-                  className="w-6 h-6 text-green-500 shrink-0 mt-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
+                <HiCheck className="w-6 h-6 text-green-500 shrink-0 mt-1" />
                 <span className="text-gray-700">{item}</span>
               </div>
             ))}

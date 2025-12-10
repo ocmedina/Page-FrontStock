@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { HiMenu, HiX } from "react-icons/hi";
 import { useModal } from "../context/ModalContext";
 
 export default function Header() {
@@ -21,9 +21,8 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "glass shadow-sm py-4" : "bg-transparent py-6"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 bg-white transition-all duration-300 ${isScrolled ? "shadow-lg py-4" : "shadow-sm py-6"
+        }`}
     >
       <nav className="container mx-auto px-6">
         <div className="flex items-center justify-between">
@@ -46,7 +45,7 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {["Inicio", "Características", "Precios", "Contacto"].map(
+            {["Inicio", "Características", "Contacto"].map(
               (item) => (
                 <Link
                   key={item}
@@ -54,9 +53,9 @@ export default function Header() {
                     item === "Inicio"
                       ? "/"
                       : `/${item
-                          .toLowerCase()
-                          .normalize("NFD")
-                          .replace(/[\u0300-\u036f]/g, "")}`
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")}`
                   }
                   className="text-slate-600 hover:text-indigo-600 font-medium transition-colors relative group"
                 >
@@ -79,9 +78,9 @@ export default function Header() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
+              <HiX className="w-6 h-6" />
             ) : (
-              <Menu className="w-6 h-6" />
+              <HiMenu className="w-6 h-6" />
             )}
           </button>
         </div>
@@ -98,9 +97,9 @@ export default function Header() {
                       item === "Inicio"
                         ? "/"
                         : `/${item
-                            .toLowerCase()
-                            .normalize("NFD")
-                            .replace(/[\u0300-\u036f]/g, "")}`
+                          .toLowerCase()
+                          .normalize("NFD")
+                          .replace(/[\u0300-\u036f]/g, "")}`
                     }
                     className="text-slate-600 hover:text-indigo-600 font-medium py-2 transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}

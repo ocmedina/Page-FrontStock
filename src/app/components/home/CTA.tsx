@@ -1,4 +1,10 @@
+"use client";
+
+import { HiCheckCircle } from "react-icons/hi";
+import { useModal } from "../../context/ModalContext";
+
 export default function CTA() {
+  const { openDemoModal } = useModal();
   return (
     <section className="py-20 relative overflow-hidden">
       {/* Background Gradient */}
@@ -21,18 +27,29 @@ export default function CTA() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="w-full sm:w-auto px-8 py-4 bg-white text-indigo-600 font-bold rounded-xl hover:bg-indigo-50 hover:scale-105 transition-all duration-300 shadow-lg">
-              Comenzar Prueba Gratis de 14 Días
-            </button>
-            <button className="w-full sm:w-auto px-8 py-4 bg-transparent text-white font-bold rounded-xl border-2 border-white hover:bg-white/10 transition-all duration-300">
+            <button
+              onClick={openDemoModal}
+              className="w-full sm:w-auto px-8 py-4 bg-transparent text-white font-bold rounded-xl border-2 border-white hover:bg-white/10 transition-all duration-300">
               Hablar con Ventas
             </button>
           </div>
 
-          <p className="mt-8 text-indigo-100 text-sm">
-            ✓ Sin tarjeta de crédito &nbsp;&nbsp;•&nbsp;&nbsp; ✓ Configuración
-            en minutos &nbsp;&nbsp;•&nbsp;&nbsp; ✓ Soporte en español
-          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-indigo-100 text-sm">
+            <div className="flex items-center gap-1">
+              <HiCheckCircle className="w-5 h-5" />
+              <span>Sin tarjeta de crédito</span>
+            </div>
+            <span className="hidden sm:inline">•</span>
+            <div className="flex items-center gap-1">
+              <HiCheckCircle className="w-5 h-5" />
+              <span>Configuración en minutos</span>
+            </div>
+            <span className="hidden sm:inline">•</span>
+            <div className="flex items-center gap-1">
+              <HiCheckCircle className="w-5 h-5" />
+              <span>Soporte en español</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

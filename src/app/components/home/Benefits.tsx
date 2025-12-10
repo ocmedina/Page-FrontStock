@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CheckCircle } from "lucide-react";
+import { HiCheckCircle } from "react-icons/hi";
 
 export default function Benefits() {
   return (
@@ -31,7 +31,7 @@ export default function Benefits() {
               ].map((item, index) => (
                 <li key={index} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
-                    <CheckCircle className="w-4 h-4" />
+                    <HiCheckCircle className="w-4 h-4" />
                   </div>
                   <span className="text-slate-700">{item}</span>
                 </li>
@@ -79,7 +79,7 @@ export default function Benefits() {
               ].map((item, index) => (
                 <li key={index} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
-                    <CheckCircle className="w-4 h-4" />
+                    <HiCheckCircle className="w-4 h-4" />
                   </div>
                   <span className="text-slate-700">{item}</span>
                 </li>

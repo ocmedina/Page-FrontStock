@@ -1,23 +1,55 @@
 "use client";
 
 import { useModal } from "../context/ModalContext";
-import { X, CheckCircle } from "lucide-react";
+import { HiX, HiCheckCircle } from "react-icons/hi";
 import { useState } from "react";
 
 export default function DemoModal() {
   const { isDemoModalOpen, closeDemoModal } = useModal();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   if (!isDemoModalOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Here you would typically send the data to your backend
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      closeDemoModal();
-    }, 3000);
+    setIsLoading(true);
+    setError("");
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      company: formData.get("company") as string,
+      phone: formData.get("phone") as string,
+    };
+
+    try {
+      const response = await fetch("/api/send-demo-request", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("Error al enviar la solicitud");
+      }
+
+      setIsSubmitted(true);
+      setTimeout(() => {
+        setIsSubmitted(false);
+        closeDemoModal();
+      }, 3000);
+    } catch (err) {
+      setError(
+        "Hubo un error al enviar tu solicitud. Por favor intenta nuevamente."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -34,14 +66,14 @@ export default function DemoModal() {
           onClick={closeDemoModal}
           className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors"
         >
-          <X className="w-5 h-5" />
+          <HiX className="w-5 h-5" />
         </button>
 
         <div className="p-8">
           {isSubmitted ? (
             <div className="text-center py-12">
               <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle className="w-8 h-8" />
+                <HiCheckCircle className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-bold text-slate-900 mb-2">
                 ¡Solicitud Recibida!
@@ -63,6 +95,12 @@ export default function DemoModal() {
                 </p>
               </div>
 
+              {error && (
+                <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+                  <p className="text-red-600 text-sm">{error}</p>
+                </div>
+              )}
+
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label
@@ -74,8 +112,10 @@ export default function DemoModal() {
                   <input
                     type="text"
                     id="modal-name"
+                    name="name"
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-slate-50 focus:bg-white"
+                    disabled={isLoading}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-slate-50 focus:bg-white disabled:opacity-50 disabled:cursor-not-allowed"
                     placeholder="Tu nombre"
                   />
                 </div>
@@ -90,8 +130,10 @@ export default function DemoModal() {
                   <input
                     type="email"
                     id="modal-email"
+                    name="email"
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-slate-50 focus:bg-white"
+                    disabled={isLoading}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-slate-50 focus:bg-white disabled:opacity-50 disabled:cursor-not-allowed"
                     placeholder="tu@empresa.com"
                   />
                 </div>
@@ -107,7 +149,9 @@ export default function DemoModal() {
                     <input
                       type="text"
                       id="modal-company"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-slate-50 focus:bg-white"
+                      name="company"
+                      disabled={isLoading}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-slate-50 focus:bg-white disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="Nombre empresa"
                     />
                   </div>
@@ -121,7 +165,9 @@ export default function DemoModal() {
                     <input
                       type="tel"
                       id="modal-phone"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-slate-50 focus:bg-white"
+                      name="phone"
+                      disabled={isLoading}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all bg-white disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="+54 9..."
                     />
                   </div>
@@ -129,9 +175,10 @@ export default function DemoModal() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 hover:-translate-y-1 transition-all duration-300"
+                  disabled={isLoading}
+                  className="w-full py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 hover:-translate-y-1 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
-                  Solicitar Demo
+                  {isLoading ? "Enviando..." : "Solicitar Demo"}
                 </button>
 
                 <p className="text-xs text-center text-slate-500 mt-4">

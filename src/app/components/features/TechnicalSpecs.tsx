@@ -1,3 +1,5 @@
+import { HiCheckCircle, HiDeviceMobile } from "react-icons/hi";
+
 export default function TechnicalSpecs() {
   const technicalFeatures = [
     "Interfaz responsive (funciona en PC, tablet y móvil)",
@@ -14,23 +16,16 @@ export default function TechnicalSpecs() {
 
   return (
     <div className="mt-12 bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl shadow-lg p-8 text-white">
-      <h2 className="text-3xl font-bold mb-6">📱 Características Técnicas</h2>
+      <div className="flex items-center gap-3 mb-6">
+        <div className="p-2 rounded-lg bg-blue-500/20">
+          <HiDeviceMobile className="w-6 h-6 text-blue-400" />
+        </div>
+        <h2 className="text-3xl font-bold">Características Técnicas</h2>
+      </div>
       <div className="grid md:grid-cols-2 gap-4">
         {technicalFeatures.map((feature, index) => (
           <div key={index} className="flex items-start gap-3">
-            <svg
-              className="w-6 h-6 text-blue-400 shrink-0 mt-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
+            <HiCheckCircle className="w-6 h-6 text-blue-400 shrink-0 mt-1" />
             <span className="text-gray-100">{feature}</span>
           </div>
         ))}
