@@ -89,7 +89,7 @@ export default function Header() {
         {isMobileMenuOpen && (
           <div className="md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-lg border-b border-slate-100 shadow-lg p-6 animate-fade-in-up">
             <div className="flex flex-col gap-4">
-              {["Inicio", "Características", "Precios", "Contacto"].map(
+              {["Inicio", "Características", "Contacto"].map(
                 (item) => (
                   <Link
                     key={item}
