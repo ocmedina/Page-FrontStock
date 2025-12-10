@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "FrontStock - Sistema de Gestión Comercial",
   description:
     "Gestiona tu negocio desde un solo lugar. Control de inventario, ventas, clientes y proveedores.",
+  icons: {
+    icon: "/images/LOGO.png",
+  },
 };
 
 export default function RootLayout({
