@@ -10,6 +10,7 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { openDemoModal } = useModal();
+  const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || "#";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,6 +65,12 @@ export default function Header() {
                 </Link>
               )
             )}
+            <a
+              href={loginUrl}
+              className="px-5 py-2.5 border border-indigo-600 text-indigo-600 font-medium rounded-lg hover:bg-indigo-50 transition-colors"
+            >
+              Iniciar sesión
+            </a>
             <button
               onClick={openDemoModal}
               className="px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 duration-200"
@@ -108,6 +115,13 @@ export default function Header() {
                   </Link>
                 )
               )}
+              <a
+                href={loginUrl}
+                className="w-full px-5 py-3 border border-indigo-600 text-indigo-600 font-medium rounded-lg hover:bg-indigo-50 transition-colors text-center"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Iniciar sesión
+              </a>
               <button
                 onClick={() => {
                   setIsMobileMenuOpen(false);
