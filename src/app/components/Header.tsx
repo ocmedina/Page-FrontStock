@@ -10,7 +10,7 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { openDemoModal } = useModal();
-  const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || "#";
+  const loginUrl = process.env.NEXT_PUBLIC_LOGIN_URL || "https://app.frontstock.com.ar/login";
 
   useEffect(() => {
     const handleScroll = () => {
