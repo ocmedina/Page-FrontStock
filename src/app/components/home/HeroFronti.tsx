@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { preload } from "react-dom";
 import { Play } from "lucide-react";
 import { REGISTER_URL } from "../../lib/site";
 import Nube from "../fronti/Nube";
-import { FrontiAnimado } from "../fronti/Fronti";
+import { CELULAR, FrontiAnimado, FuentesAvif } from "../fronti/Fronti";
 import { BotonLink } from "../ui/Boton";
 
 const ENTRADA_MS = 3000;
@@ -18,7 +19,7 @@ const PAPELITOS = [
 ];
 
 /** La caja cae, se abre y sale Fronti; después queda saludando. */
-function Entrada() {
+function Entrada({ alCargar }: { alCargar: () => void }) {
   const ref = useRef<HTMLImageElement>(null);
   const [saluda, setSaluda] = useState(false);
 
@@ -27,20 +28,28 @@ function Entrada() {
     if (!img) return;
     let timer = 0;
     const arrancar = () => {
+      alCargar();
+      // el saludo se baja mientras corre la entrada, así el cambio no se nota
+      const m = window.matchMedia(CELULAR).matches ? "-m" : "";
+      preload(`/images/fronti/anim/hola${m}.avif`, { as: "image", type: "image/avif" });
       timer = window.setTimeout(() => setSaluda(true), ENTRADA_MS);
     };
     if (img.complete) arrancar();
-    else img.addEventListener("load", arrancar, { once: true });
+    else {
+      img.addEventListener("load", arrancar, { once: true });
+      img.addEventListener("error", alCargar, { once: true });
+    }
     return () => {
       img.removeEventListener("load", arrancar);
+      img.removeEventListener("error", alCargar);
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [alCargar]);
 
   return (
     <>
       <picture className="pointer-events-none absolute inset-x-0 bottom-0 motion-reduce:hidden">
-        { }
+        <FuentesAvif anim="entra" />
         <img
           ref={ref}
           src="/images/fronti/anim/entra.webp"
@@ -51,13 +60,21 @@ function Entrada() {
           className={`w-full max-w-none ${saluda ? "invisible [transition:visibility_0s_250ms]" : ""}`}
         />
       </picture>
-      {saluda && <FrontiAnimado anim="hola" className="absolute inset-x-0 bottom-0 motion-reduce:hidden" />}
+      {saluda && <FrontiAnimado ya anim="hola" className="absolute inset-x-0 bottom-0 motion-reduce:hidden" />}
       <FrontiAnimado anim="hola" className="absolute inset-x-[12%] bottom-[6%] hidden motion-reduce:block" />
     </>
   );
 }
 
 export default function HeroFronti() {
+  // la nube y los papelitos esperan a que Fronti termine de cargar (6 s como mucho)
+  const [lista, setLista] = useState(false);
+  const alCargar = useCallback(() => setLista(true), []);
+  useEffect(() => {
+    const t = window.setTimeout(alCargar, 6000);
+    return () => window.clearTimeout(t);
+  }, [alCargar]);
+
   return (
     <section className="relative isolate overflow-hidden bg-azul text-white">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
@@ -92,15 +109,19 @@ export default function HeroFronti() {
             {PAPELITOS.map((p) => (
               <p
                 key={p.texto}
-                className={`papelito absolute px-3 py-4 font-mano text-xl font-bold leading-[1.05] text-noche shadow-[0_12px_26px_-10px_rgba(0,16,77,0.55)] sm:text-[1.65rem] ${p.pos}`}
+                className={`papelito absolute px-3 py-4 font-mano text-xl font-bold leading-[1.05] text-noche shadow-[0_12px_26px_-10px_rgba(0,16,77,0.55)] sm:text-[1.65rem] ${p.pos} ${lista ? "" : "motion-safe:[animation-play-state:paused]"}`}
                 style={{ background: p.color, "--giro": p.giro, "--dx": p.dx, "--dy": p.dy } as CSSProperties}
               >
                 {p.texto}
               </p>
             ))}
-            <Entrada />
-            <div className="absolute inset-x-0 top-0 flex justify-center">
-              <Nube texto="¡Hola! Soy *Fronti* y trabajo en Frontstock." demora={2100} className="max-w-[17rem] text-center sm:text-xl" />
+            <Entrada alCargar={alCargar} />
+            <div
+              className={`absolute inset-x-0 top-0 flex justify-center transition-opacity duration-300 ${
+                lista ? "motion-safe:delay-[2000ms]" : "motion-safe:opacity-0"
+              }`}
+            >
+              <Nube texto="¡Hola! Soy *Fronti* y trabajo en Frontstock." demora={lista ? 2100 : 0} className="max-w-[17rem] text-center sm:text-xl" />
             </div>
           </div>
         </div>

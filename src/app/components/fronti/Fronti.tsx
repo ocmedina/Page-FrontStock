@@ -2,8 +2,9 @@ import { cn } from "../../lib/cn";
 
 /**
  * Fronti, el personaje de Frontstock. Es el mismo modelo 3D de los videos.
- * Las animaciones son WebP con fondo transparente que se repiten sin corte;
- * quien pide menos movimiento en su equipo ve la pose quieta.
+ * Las animaciones son AVIF con fondo transparente que se repiten sin corte, con
+ * un tamaño para compu y otro para celular; el WebP queda para navegadores viejos.
+ * Quien pide menos movimiento en su equipo ve la pose quieta.
  */
 const ANIMS = {
   hola: { w: 720, h: 690, still: "hola" },
@@ -30,19 +31,39 @@ const POSES = {
 export type FrontiAnim = keyof typeof ANIMS;
 export type FrontiPose = keyof typeof POSES;
 
-export function FrontiAnimado({ anim, className }: { anim: FrontiAnim; className?: string }) {
+/** Hasta este ancho de pantalla se usa la versión para celular. */
+export const CELULAR = "(max-width: 640px)";
+
+/** Las versiones AVIF de una animación, para poner dentro de un <picture>. */
+export function FuentesAvif({ anim }: { anim: FrontiAnim | "entra" }) {
+  return (
+    <>
+      <source media={CELULAR} type="image/avif" srcSet={`/images/fronti/anim/${anim}-m.avif`} />
+      <source type="image/avif" srcSet={`/images/fronti/anim/${anim}.avif`} />
+    </>
+  );
+}
+
+type AnimadoProps = {
+  anim: FrontiAnim;
+  className?: string;
+  /** Carga sin esperar a que se acerque a la pantalla. */
+  ya?: boolean;
+};
+
+export function FrontiAnimado({ anim, className, ya = false }: AnimadoProps) {
   const a = ANIMS[anim];
   return (
     <picture className={cn("pointer-events-none block select-none", className)}>
       <source media="(prefers-reduced-motion: reduce)" srcSet={`/images/fronti/${a.still}.webp`} />
+      <FuentesAvif anim={anim} />
       {/* next/image no conserva la animación */}
-      { }
       <img
         src={`/images/fronti/anim/${anim}.webp`}
         alt=""
         width={a.w}
         height={a.h}
-        loading="lazy"
+        loading={ya ? "eager" : "lazy"}
         decoding="async"
         draggable={false}
         className="h-full w-full object-contain object-bottom"
