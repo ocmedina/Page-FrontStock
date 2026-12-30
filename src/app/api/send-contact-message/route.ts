@@ -41,13 +41,13 @@ export async function POST(request: Request) {
     console.log('📤 Enviando email a:', process.env.CONTACT_EMAIL || 'frontio.web@gmail.com');
 
     const data = await resend.emails.send({
-      from: 'FrontStock <onboarding@resend.dev>', // Cambiar cuando tengas dominio verificado
+      from: 'Frontstock <onboarding@resend.dev>', // Cambiar cuando tengas dominio verificado
       to: [process.env.CONTACT_EMAIL || 'frontio.web@gmail.com'],
       subject: `Nuevo Mensaje de Contacto - ${subjectText}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #4F46E5;">Nuevo Mensaje de Contacto</h2>
-          <p>Se ha recibido un nuevo mensaje desde el formulario de contacto de FrontStock.</p>
+          <p>Se ha recibido un nuevo mensaje desde el formulario de contacto de Frontstock.</p>
           
           <div style="background-color: #F3F4F6; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h3 style="margin-top: 0; color: #1F2937;">Información del Contacto:</h3>

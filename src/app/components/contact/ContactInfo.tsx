@@ -1,76 +1,57 @@
 "use client";
 
-import { HiMail, HiPhone, HiLocationMarker } from "react-icons/hi";
-import { FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
 import { useModal } from "../../context/ModalContext";
+
+/** Datos de contacto como lista simple, junto al formulario. */
+const CHANNELS = [
+  { label: "WhatsApp", value: "+54 9 2604-407734", href: "https://wa.me/5492604407734", note: "Lun a vie, de 9 a 18 h" },
+  { label: "Email", value: "frontio.web@gmail.com", href: "mailto:frontio.web@gmail.com" },
+  { label: "Instagram", value: "@frontstock.ar", href: "https://www.instagram.com/frontstock.ar/" },
+  { label: "Ubicación", value: "Mendoza, Argentina" },
+];
 
 export default function ContactInfo() {
   const { openDemoModal } = useModal();
+
   return (
-    <div className="space-y-8">
-      {/* Contact Methods */}
-      <div className="space-y-6">
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex items-start gap-4 hover:shadow-md transition-shadow duration-300">
-          <div className="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center shrink-0 text-indigo-600">
-            <HiMail className="w-6 h-6" />
+    <div>
+      <dl className="divide-y divide-noche/15 border-y border-noche/15">
+        {CHANNELS.map((c) => (
+          <div key={c.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
+            <dt className="pt-0.5 text-sm font-semibold text-noche/75">{c.label}</dt>
+            <dd>
+              {c.href ? (
+                <a
+                  href={c.href}
+                  target={c.href.startsWith("http") ? "_blank" : undefined}
+                  rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="group inline-flex items-center gap-1 text-base font-bold hover:text-azul sm:text-lg"
+                >
+                  {c.value}
+                  <ArrowUpRight className="h-4 w-4 text-azul transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              ) : (
+                <span className="text-base font-bold sm:text-lg">{c.value}</span>
+              )}
+              {c.note && <p className="mt-0.5 text-sm font-semibold text-noche/75">{c.note}</p>}
+            </dd>
           </div>
-          <div>
-            <h3 className="font-bold text-slate-900 mb-1">Email</h3>
-            <p className="text-slate-600">frontio.web@gmail.com</p>
-          </div>
-        </div>
+        ))}
+      </dl>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex items-start gap-4 hover:shadow-md transition-shadow duration-300">
-          <div className="w-12 h-12 bg-violet-50 rounded-xl flex items-center justify-center shrink-0 text-violet-600">
-            <HiPhone className="w-6 h-6" />
-          </div>
-          <div>
-            <h3 className="font-bold text-slate-900 mb-1">Teléfono</h3>
-            <p className="text-slate-600">+54 9 2604-407734</p>
-            <p className="text-sm text-slate-500">Lun - Vie: 9:00 - 18:00</p>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex items-start gap-4 hover:shadow-md transition-shadow duration-300">
-          <div className="w-12 h-12 bg-fuchsia-50 rounded-xl flex items-center justify-center shrink-0 text-fuchsia-600">
-            <HiLocationMarker className="w-6 h-6" />
-          </div>
-          <div>
-            <h3 className="font-bold text-slate-900 mb-1">Ubicación</h3>
-            <p className="text-slate-600">Mendoza, Argentina</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Social Media */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
-        <h2 className="text-xl font-bold text-slate-900 mb-6">Síguenos</h2>
-        <div className="flex gap-4">
-          <a
-            href="https://www.instagram.com/frontstock.ar/"
-            className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-slate-600 hover:bg-pink-50 hover:text-pink-600 transition-all duration-300"
-          >
-            <FaInstagram className="w-6 h-6" />
-          </a>
-        </div>
-      </div>
-
-      {/* Quick Links */}
-      <div className="bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl shadow-lg p-8 text-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
-        <div className="relative z-10">
-          <h2 className="text-2xl font-bold mb-4">¿Prefieres una Demo?</h2>
-          <p className="mb-6 text-indigo-100">
-            Agenda una demostración personalizada y descubre cómo FrontStock
-            puede transformar tu negocio.
-          </p>
-          <button
-            onClick={openDemoModal}
-            className="w-full px-6 py-3 bg-white text-indigo-600 rounded-xl font-bold hover:bg-indigo-50 transition-colors"
-          >
-            Agendar Demo Gratuita
-          </button>
-        </div>
+      <div className="mt-8 rounded-3xl bg-noche p-6 text-white">
+        <p className="text-xl font-extrabold tracking-[-0.02em]">¿Preferís verlo funcionando?</p>
+        <p className="mt-1 text-sm font-medium leading-relaxed text-white/80">
+          Te mostramos el sistema con los productos y la forma de trabajar de tu negocio.
+        </p>
+        <button
+          type="button"
+          onClick={openDemoModal}
+          className="mt-4 h-11 cursor-pointer rounded-full bg-white px-5 text-[15px] font-bold text-azul transition-colors hover:bg-claro"
+        >
+          Solicitar demo
+        </button>
       </div>
     </div>
   );

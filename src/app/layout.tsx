@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import DemoModal from "./components/DemoModal";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "FrontStock - Sistema de Gestión Comercial",
+  title: "Frontstock - Sistema de Gestión Comercial",
   description:
-    "Gestiona tu negocio desde un solo lugar. Control de inventario, ventas, clientes y proveedores.",
-  icons: {
-    icon: "/images/LOGO.png",
-  },
+    "Ventas, stock, clientes, pedidos y facturas en un solo sistema. Fronti te muestra cómo funciona. Probalo 7 días gratis, sin tarjeta.",
 };
 
 export default function RootLayout({
@@ -29,9 +31,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${montserrat.variable} ${caveat.variable} font-sans antialiased`}
       >
         <Providers>
           {children}

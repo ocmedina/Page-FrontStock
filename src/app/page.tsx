@@ -1,21 +1,24 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import Hero from "./components/home/Hero";
-import Features from "./components/home/Features";
-import Benefits from "./components/home/Benefits";
-import CTA from "./components/home/CTA";
-
-import AppSection from "./components/home/AppSection";
+import HeroFronti from "./components/home/HeroFronti";
+import DiaConFronti from "./components/home/DiaConFronti";
+import Comprobantes from "./components/home/Comprobantes";
+import Videos from "./components/home/Videos";
+import TodoLoQueHace from "./components/home/TodoLoQueHace";
+import Cierre from "./components/home/Cierre";
 
 export default function Home() {
   return (
     <>
       <Header />
-      <Hero />
-      <Features />
-      <Benefits />
-      <AppSection />
-      <CTA />
+      <main>
+        <HeroFronti />
+        <DiaConFronti />
+        <Comprobantes />
+        <Videos />
+        <TodoLoQueHace />
+        <Cierre />
+      </main>
       <Footer />
     </>
   );

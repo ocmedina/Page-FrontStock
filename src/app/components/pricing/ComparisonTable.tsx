@@ -1,108 +1,54 @@
+import { Check, Minus } from "lucide-react";
+import { cn } from "../../lib/cn";
+import { COMPARISON, PLANS } from "./plans";
+
+/** Comparación de planes según lo que habilita cada uno en el sistema. */
 export default function ComparisonTable() {
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-8 mb-20">
-      <h2 className="text-3xl font-bold text-center mb-8">
-        Comparación Detallada
-      </h2>
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b-2 border-gray-200">
-              <th className="text-left py-4 px-4">Característica</th>
-              <th className="text-center py-4 px-4">Básico</th>
-              <th className="text-center py-4 px-4 bg-purple-50">
-                Profesional
+    <div className="overflow-x-auto rounded-3xl bg-white text-noche">
+      <table className="w-full min-w-[720px] text-left text-sm">
+        <thead>
+          <tr className="border-b border-claro">
+            <th className="w-[34%] px-6 py-5 text-base font-extrabold">Comparar planes</th>
+            {PLANS.map((p) => (
+              <th
+                key={p.id}
+                className={cn("px-4 py-5 text-center font-semibold", p.recommended ? "bg-claro text-azul" : "")}
+              >
+                {p.name}
               </th>
-              <th className="text-center py-4 px-4">Enterprise</th>
+            ))}
+          </tr>
+        </thead>
+        {COMPARISON.map((section) => (
+          <tbody key={section.group}>
+            <tr>
+              <th
+                colSpan={PLANS.length + 1}
+                className="bg-noche px-6 py-2.5 text-sm font-bold text-white"
+              >
+                {section.group}
+              </th>
             </tr>
-          </thead>
-          <tbody>
-            {[
-              {
-                name: "Productos",
-                basic: "500",
-                pro: "Ilimitados",
-                enterprise: "Ilimitados",
-              },
-              {
-                name: "Usuarios",
-                basic: "1",
-                pro: "3",
-                enterprise: "Ilimitados",
-              },
-              {
-                name: "Punto de Venta",
-                basic: "✓",
-                pro: "✓",
-                enterprise: "✓",
-              },
-              {
-                name: "Inventario",
-                basic: "✓",
-                pro: "✓",
-                enterprise: "✓",
-              },
-              {
-                name: "Clientes",
-                basic: "Básico",
-                pro: "Completo",
-                enterprise: "Completo",
-              },
-              {
-                name: "Proveedores",
-                basic: "✗",
-                pro: "✓",
-                enterprise: "✓",
-              },
-              {
-                name: "Pedidos y Remitos",
-                basic: "✗",
-                pro: "✓",
-                enterprise: "✓",
-              },
-              {
-                name: "Reportes",
-                basic: "Básicos",
-                pro: "Avanzados",
-                enterprise: "Avanzados",
-              },
-              {
-                name: "Múltiples Sucursales",
-                basic: "✗",
-                pro: "✗",
-                enterprise: "✓",
-              },
-              {
-                name: "API Personalizada",
-                basic: "✗",
-                pro: "✗",
-                enterprise: "✓",
-              },
-              {
-                name: "Soporte",
-                basic: "Email",
-                pro: "24/7",
-                enterprise: "Dedicado",
-              },
-            ].map((row, index) => (
-              <tr key={index} className="border-b border-gray-100">
-                <td className="py-4 px-4 font-medium text-gray-900">
-                  {row.name}
-                </td>
-                <td className="py-4 px-4 text-center text-gray-600">
-                  {row.basic}
-                </td>
-                <td className="py-4 px-4 text-center bg-purple-50 font-medium">
-                  {row.pro}
-                </td>
-                <td className="py-4 px-4 text-center text-gray-600">
-                  {row.enterprise}
-                </td>
+            {section.rows.map((row) => (
+              <tr key={row.label} className="border-t border-claro">
+                <td className="px-6 py-3.5 font-semibold">{row.label}</td>
+                {row.values.map((v, i) => (
+                  <td key={i} className={cn("px-4 py-3.5 text-center", PLANS[i].recommended && "bg-claro/60")}>
+                    {v === true ? (
+                      <Check className="mx-auto h-4 w-4 text-azul" strokeWidth={2.5} aria-label="Incluido" />
+                    ) : v === false ? (
+                      <Minus className="mx-auto h-4 w-4 text-noche/35" aria-label="No incluido" />
+                    ) : (
+                      <span className="font-bold">{v}</span>
+                    )}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
-        </table>
-      </div>
+        ))}
+      </table>
     </div>
   );
 }

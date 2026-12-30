@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import PageHero from "../components/PageHero";
 import Link from "next/link";
 import {
     HiCash,
@@ -31,7 +32,7 @@ export default function Documentacion() {
     const content: Record<string, any> = {
         inicio: {
             title: "Guía de Inicio Rápido",
-            description: "Aprende los conceptos básicos para comenzar a usar FrontStock",
+            description: "Aprende los conceptos básicos para comenzar a usar Frontstock",
             steps: [
                 {
                     title: "1. Configura tu Negocio",
@@ -192,7 +193,7 @@ export default function Documentacion() {
         },
         configuracion: {
             title: "Configuración del Sistema",
-            description: "Personaliza FrontStock a tu medida",
+            description: "Personaliza Frontstock a tu medida",
             steps: [
                 {
                     title: "Datos del Negocio",
@@ -224,23 +225,15 @@ export default function Documentacion() {
         <>
             <Header />
 
-            <section className="pt-32 pb-20 px-6 bg-slate-50">
-                <div className="container mx-auto max-w-7xl">
-                    {/* Hero */}
-                    <div className="text-center mb-16">
-                        <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent mb-6">
-                            Documentación
-                        </h1>
-                        <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                            Guías completas y tutoriales para aprovechar al máximo FrontStock
-                        </p>
-                    </div>
+            <PageHero title="Documentación" lead="Guías paso a paso para aprovechar Frontstock." nube="Vamos *de a un paso.* Es fácil." pose="compu" />
 
+            <section className="bg-claro px-6 py-16">
+                <div className="container mx-auto max-w-7xl">
                     <div className="grid lg:grid-cols-4 gap-8">
                         {/* Sidebar */}
                         <div className="lg:col-span-1">
                             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sticky top-24">
-                                <h3 className="font-bold text-slate-900 mb-4 px-2">
+                                <h3 className="font-extrabold tracking-[-0.02em] text-noche mb-4 px-2">
                                     Contenidos
                                 </h3>
                                 <nav className="space-y-1">
@@ -249,8 +242,8 @@ export default function Documentacion() {
                                             key={section.id}
                                             onClick={() => setActiveSection(section.id)}
                                             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${activeSection === section.id
-                                                    ? "bg-indigo-50 text-indigo-600 font-semibold"
-                                                    : "text-slate-600 hover:bg-slate-50"
+                                                    ? "bg-azul text-white font-bold"
+                                                    : "text-noche/80 hover:bg-slate-50"
                                                 }`}
                                         >
                                             {section.icon}
@@ -265,10 +258,10 @@ export default function Documentacion() {
                         <div className="lg:col-span-3">
                             <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-8">
                                 <div className="mb-8">
-                                    <h2 className="text-3xl font-bold text-slate-900 mb-3">
+                                    <h2 className="text-3xl font-extrabold tracking-[-0.02em] text-noche mb-3">
                                         {currentContent.title}
                                     </h2>
-                                    <p className="text-lg text-slate-600">
+                                    <p className="text-lg text-noche/80">
                                         {currentContent.description}
                                     </p>
                                 </div>
@@ -277,43 +270,37 @@ export default function Documentacion() {
                                     {currentContent.steps.map((step: any, index: number) => (
                                         <div
                                             key={index}
-                                            className="border-l-4 border-indigo-500 pl-6 py-2"
+                                            className="border-l-4 border-azul pl-6 py-2"
                                         >
-                                            <h3 className="text-xl font-bold text-slate-900 mb-2">
+                                            <h3 className="text-xl font-extrabold tracking-[-0.02em] text-noche mb-2">
                                                 {step.title}
                                             </h3>
-                                            <p className="text-slate-600 leading-relaxed">
+                                            <p className="text-noche/80 leading-relaxed">
                                                 {step.content}
                                             </p>
                                         </div>
                                     ))}
                                 </div>
 
-                                {/* Video Tutorial Placeholder */}
-                                <div className="mt-12 bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-8 text-center">
-                                    <HiBookOpen className="w-16 h-16 text-indigo-600 mx-auto mb-4" />
-                                    <h3 className="text-2xl font-bold text-slate-900 mb-2">
-                                        Video Tutorial
-                                    </h3>
-                                    <p className="text-slate-600 mb-4">
-                                        Próximamente: videos tutoriales paso a paso
-                                    </p>
-                                </div>
+                                <Link href="/#videos" className="mt-12 flex items-center gap-4 rounded-2xl bg-claro p-6 font-bold text-noche hover:text-azul">
+                                    <HiBookOpen className="h-8 w-8 shrink-0 text-azul" />
+                                    ¿Preferís verlo? Mirá los videos del sistema
+                                </Link>
                             </div>
                         </div>
                     </div>
 
                     {/* Bottom CTA */}
-                    <div className="mt-16 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl shadow-xl p-8 text-white text-center">
+                    <div className="mt-16 bg-azul rounded-3xl p-8 text-white text-center">
                         <h2 className="text-3xl font-bold mb-4">
-                            ¿Necesitas ayuda personalizada?
+                            ¿Necesitás ayuda personalizada?
                         </h2>
-                        <p className="text-xl text-indigo-100 mb-6">
-                            Agenda una sesión de capacitación con nuestro equipo
+                        <p className="text-xl text-white/90 mb-6">
+                            Agendá una sesión de capacitación con nuestro equipo
                         </p>
                         <Link
                             href="/contacto"
-                            className="inline-block px-8 py-4 bg-white text-indigo-600 font-bold rounded-xl hover:bg-indigo-50 transition-colors"
+                            className="inline-block px-8 py-4 bg-white text-azul font-bold rounded-full hover:bg-claro transition-colors"
                         >
                             Solicitar Capacitación
                         </Link>

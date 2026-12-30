@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import PageHero from "../components/PageHero";
 import { HiSearch, HiChevronDown, HiQuestionMarkCircle, HiBookOpen, HiChatAlt, HiMail } from "react-icons/hi";
 
 export default function Ayuda() {
@@ -14,13 +15,13 @@ export default function Ayuda() {
             icon: <HiQuestionMarkCircle className="w-8 h-8" />,
             title: "Preguntas Frecuentes",
             description: "Respuestas a las dudas más comunes",
-            color: "bg-blue-50 text-blue-600",
+            color: "bg-blue-50 text-azul",
         },
         {
             icon: <HiBookOpen className="w-8 h-8" />,
             title: "Guías y Tutoriales",
-            description: "Aprende a usar FrontStock paso a paso",
-            color: "bg-purple-50 text-purple-600",
+            description: "Aprende a usar Frontstock paso a paso",
+            color: "bg-violet-50 text-violet-600",
         },
         {
             icon: <HiChatAlt className="w-8 h-8" />,
@@ -38,14 +39,14 @@ export default function Ayuda() {
 
     const faqs = [
         {
-            question: "¿Cómo empiezo a usar FrontStock?",
+            question: "¿Cómo empiezo a usar Frontstock?",
             answer:
                 "Después de registrarte, puedes comenzar agregando tus productos en la sección de Inventario. Luego configura tus clientes y proveedores, y estarás listo para realizar tu primera venta desde el POS.",
         },
         {
-            question: "¿Puedo usar FrontStock en múltiples dispositivos?",
+            question: "¿Puedo usar Frontstock en múltiples dispositivos?",
             answer:
-                "Sí, FrontStock es una aplicación web responsive que funciona en cualquier dispositivo con navegador: PC, tablet o smartphone. Tus datos se sincronizan automáticamente en la nube.",
+                "Sí, Frontstock es una aplicación web responsive que funciona en cualquier dispositivo con navegador: PC, tablet o smartphone. Tus datos se sincronizan automáticamente en la nube.",
         },
         {
             question: "¿Cómo funciona el sistema de inventario?",
@@ -55,7 +56,7 @@ export default function Ayuda() {
         {
             question: "¿Qué métodos de pago puedo registrar?",
             answer:
-                "FrontStock soporta efectivo, transferencia, pago mixto (efectivo + transferencia), fiado, Mercado Pago y cuenta corriente. Puedes registrar múltiples formas de pago en una misma venta.",
+                "Frontstock soporta efectivo, transferencia, pago mixto (efectivo + transferencia), fiado, Mercado Pago y cuenta corriente. Puedes registrar múltiples formas de pago en una misma venta.",
         },
         {
             question: "¿Cómo genero reportes de ventas?",
@@ -89,26 +90,21 @@ export default function Ayuda() {
         <>
             <Header />
 
-            <section className="pt-32 pb-20 px-6 bg-gradient-to-br from-indigo-50 via-white to-violet-50">
-                <div className="container mx-auto max-w-6xl">
-                    {/* Hero */}
-                    <div className="text-center mb-16">
-                        <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent mb-6">
-                            Centro de Ayuda
-                        </h1>
-                        <p className="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
-                            ¿En qué podemos ayudarte hoy?
-                        </p>
+            <PageHero title="Centro de ayuda" lead="Buscá tu duda o elegí un tema." nube="Contame *qué necesitás* y lo buscamos." pose="lupa" />
 
+            <section className="bg-claro px-6 py-16">
+                <div className="container mx-auto max-w-6xl">
+                    <div className="mb-14">
                         {/* Search Bar */}
                         <div className="max-w-2xl mx-auto relative">
                             <HiSearch className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400" />
                             <input
                                 type="text"
                                 placeholder="Buscar en la ayuda..."
+                                aria-label="Buscar en la ayuda"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-14 pr-4 py-4 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all text-lg"
+                                className="w-full pl-14 pr-4 py-4 rounded-xl bg-white border-2 border-noche/20 focus:border-azul focus:ring-2 focus:ring-azul/20 outline-none transition-all text-lg"
                             />
                         </div>
                     </div>
@@ -125,17 +121,17 @@ export default function Ayuda() {
                                 >
                                     {category.icon}
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900 mb-2">
+                                <h3 className="text-xl font-extrabold tracking-[-0.02em] text-noche mb-2">
                                     {category.title}
                                 </h3>
-                                <p className="text-slate-600">{category.description}</p>
+                                <p className="text-noche/80">{category.description}</p>
                             </div>
                         ))}
                     </div>
 
                     {/* FAQs */}
                     <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-8">
-                        <h2 className="text-3xl font-bold text-slate-900 mb-8">
+                        <h2 className="text-3xl font-extrabold tracking-[-0.02em] text-noche mb-8">
                             Preguntas Frecuentes
                         </h2>
                         <div className="space-y-4">
@@ -148,17 +144,17 @@ export default function Ayuda() {
                                         onClick={() => setOpenFaq(openFaq === index ? null : index)}
                                         className="w-full px-6 py-4 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors text-left"
                                     >
-                                        <span className="font-semibold text-slate-900">
+                                        <span className="font-semibold text-noche">
                                             {faq.question}
                                         </span>
                                         <HiChevronDown
-                                            className={`w-5 h-5 text-slate-600 transition-transform ${openFaq === index ? "rotate-180" : ""
+                                            className={`w-5 h-5 text-noche/80 transition-transform ${openFaq === index ? "rotate-180" : ""
                                                 }`}
                                         />
                                     </button>
                                     {openFaq === index && (
                                         <div className="px-6 py-4 bg-white">
-                                            <p className="text-slate-600 leading-relaxed">
+                                            <p className="text-noche/80 leading-relaxed">
                                                 {faq.answer}
                                             </p>
                                         </div>
@@ -169,7 +165,7 @@ export default function Ayuda() {
 
                         {filteredFaqs.length === 0 && (
                             <div className="text-center py-12">
-                                <p className="text-slate-500">
+                                <p className="text-noche/75">
                                     No se encontraron resultados para "{searchQuery}"
                                 </p>
                             </div>
@@ -177,16 +173,16 @@ export default function Ayuda() {
                     </div>
 
                     {/* Contact CTA */}
-                    <div className="mt-16 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl shadow-xl p-8 text-white text-center">
+                    <div className="mt-16 bg-azul rounded-3xl p-8 text-white text-center">
                         <h2 className="text-3xl font-bold mb-4">
                             ¿No encontraste lo que buscabas?
                         </h2>
-                        <p className="text-xl text-indigo-100 mb-6">
+                        <p className="text-xl text-white/90 mb-6">
                             Nuestro equipo de soporte está listo para ayudarte
                         </p>
                         <a
                             href="/contacto"
-                            className="inline-block px-8 py-4 bg-white text-indigo-600 font-bold rounded-xl hover:bg-indigo-50 transition-colors"
+                            className="inline-block px-8 py-4 bg-white text-azul font-bold rounded-full hover:bg-claro transition-colors"
                         >
                             Contactar Soporte
                         </a>

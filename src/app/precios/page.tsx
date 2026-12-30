@@ -1,69 +1,50 @@
+import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import PageHero from "../components/PageHero";
 import PricingCards from "../components/pricing/PricingCards";
 import ComparisonTable from "../components/pricing/ComparisonTable";
 import FAQ from "../components/pricing/FAQ";
+import Cierre from "../components/home/Cierre";
+
+export const metadata: Metadata = {
+  title: "Precios - Frontstock",
+  description: "Planes de Frontstock en pesos: Gratuito, Emprendedor, Negocio y Empresarial. Sin contrato, pago mensual con Mercado Pago.",
+};
 
 export default function Precios() {
   return (
     <>
       <Header />
+      <main>
+        <PageHero
+          title="Un plan para cada etapa del negocio"
+          lead="Precios en pesos, por mes y sin contrato. Los primeros 7 días usás todo, gratis y sin tarjeta."
+          nube="¿No sabés cuál elegir? *Probá primero* y después vemos."
+          anim="hola"
+        />
 
-      <section className="pt-32 pb-20 px-6 bg-gradient-to-br from-blue-50 via-white to-purple-50">
-        <div className="container mx-auto max-w-7xl">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6">
-              Planes y Precios
-            </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Elige el plan perfecto para tu negocio. Sin permanencia, cancela
-              cuando quieras.
+        <section className="bg-claro py-16 text-noche md:py-20">
+          <div className="container mx-auto px-6">
+            <PricingCards />
+            <p className="mt-6 text-center text-sm font-semibold text-noche/80">
+              Precios finales por mes, en pesos argentinos. ¿Más de una sucursal? Lo armamos a medida.
             </p>
-            <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full">
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <span className="font-semibold">
-                30 días de prueba gratis en todos los planes
-              </span>
+
+            <div className="mt-20">
+              <ComparisonTable />
             </div>
           </div>
+        </section>
 
-          <PricingCards />
-          <ComparisonTable />
-          <FAQ />
-
-          {/* Final CTA */}
-          <div className="mt-16 text-center">
-            <h2 className="text-3xl font-bold mb-4">
-              ¿Tienes alguna pregunta?
-            </h2>
-            <p className="text-xl text-gray-600 mb-8">
-              Nuestro equipo está listo para ayudarte a elegir el plan perfecto
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105">
-                Comenzar Prueba Gratis
-              </button>
-              <button className="px-8 py-4 border-2 border-gray-300 text-gray-700 rounded-lg text-lg font-semibold hover:border-blue-600 hover:text-blue-600 transition-all">
-                Contactar Ventas
-              </button>
-            </div>
+        <section className="bg-white py-20 text-noche md:py-28">
+          <div className="container mx-auto px-6">
+            <FAQ />
           </div>
-        </div>
-      </section>
+        </section>
 
+        <Cierre />
+      </main>
       <Footer />
     </>
   );

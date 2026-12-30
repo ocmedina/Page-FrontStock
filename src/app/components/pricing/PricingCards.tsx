@@ -1,165 +1,96 @@
 "use client";
 
-import { useState } from "react";
+import { ArrowRight, Check } from "lucide-react";
+import { useModal } from "../../context/ModalContext";
+import { cn } from "../../lib/cn";
+import { REGISTER_URL } from "../../lib/site";
+import { PLANS, formatArs } from "./plans";
+
+const LIMIT_LABELS = [
+  ["users", "Usuarios"],
+  ["products", "Productos"],
+  ["history", "Historial"],
+  ["registers", "Cajas"],
+] as const;
 
 export default function PricingCards() {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
-    "monthly"
-  );
-
-  const plans = [
-    {
-      name: "Emprendedor",
-      price: billingCycle === "monthly" ? "15.000" : "150.000",
-      description: "Ideal para negocios que recién comienzan.",
-      features: [
-        "1 Usuario",
-        "Hasta 1000 productos",
-        "Control de Stock Básico",
-        "Soporte por Email",
-      ],
-      highlight: false,
-    },
-    {
-      name: "Pyme",
-      price: billingCycle === "monthly" ? "30.000" : "300.000",
-      description: "Para negocios en crecimiento con más necesidades.",
-      features: [
-        "3 Usuarios",
-        "Productos Ilimitados",
-        "Múltiples Depósitos",
-        "Reportes Avanzados",
-        "Soporte Prioritario",
-      ],
-      highlight: true,
-    },
-    {
-      name: "Empresa",
-      price: billingCycle === "monthly" ? "50.000" : "500.000",
-      description: "Solución completa para grandes volúmenes.",
-      features: [
-        "Usuarios Ilimitados",
-        "API Access",
-        "Marca Blanca",
-        "Gerente de Cuenta Dedicado",
-        "SLA Garantizado",
-      ],
-      highlight: false,
-    },
-  ];
+  const { openDemoModal } = useModal();
 
   return (
-    <section className="py-20 bg-slate-50">
-      <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            Planes simples y transparentes
-          </h2>
-          <p className="text-lg text-slate-600 mb-8">
-            Elige el plan que mejor se adapte a tu etapa de crecimiento.
-          </p>
-
-          {/* Billing Toggle */}
-          <div className="flex items-center justify-center gap-4">
-            <span
-              className={`text-sm font-medium ${
-                billingCycle === "monthly" ? "text-slate-900" : "text-slate-500"
-              }`}
-            >
-              Mensual
-            </span>
-            <button
-              onClick={() =>
-                setBillingCycle(
-                  billingCycle === "monthly" ? "yearly" : "monthly"
-                )
-              }
-              className="relative w-14 h-8 bg-indigo-100 rounded-full p-1 transition-colors duration-300 focus:outline-none"
-            >
-              <div
-                className={`w-6 h-6 bg-indigo-600 rounded-full shadow-md transform transition-transform duration-300 ${
-                  billingCycle === "yearly" ? "translate-x-6" : "translate-x-0"
-                }`}
-              ></div>
-            </button>
-            <span
-              className={`text-sm font-medium ${
-                billingCycle === "yearly" ? "text-slate-900" : "text-slate-500"
-              }`}
-            >
-              Anual{" "}
-              <span className="text-indigo-600 text-xs font-bold ml-1">
-                -20% OFF
-              </span>
-            </span>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {plans.map((plan, index) => (
-            <div
-              key={index}
-              className={`relative bg-white rounded-2xl p-8 transition-all duration-300 ${
-                plan.highlight
-                  ? "shadow-2xl border-2 border-indigo-500 scale-105 z-10"
-                  : "shadow-lg border border-slate-100 hover:shadow-xl"
-              }`}
-            >
-              {plan.highlight && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">
-                  Más Popular
-                </div>
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {PLANS.map((plan) => {
+        const dark = plan.recommended;
+        return (
+          <div
+            key={plan.id}
+            className={cn(
+              "relative flex flex-col rounded-3xl p-6",
+              dark
+                ? "bg-noche text-white shadow-[0_30px_80px_-25px_rgba(0,16,77,0.7)]"
+                : "bg-white text-noche shadow-[0_20px_50px_-30px_rgba(0,16,77,0.45)]"
+            )}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-xl font-extrabold tracking-[-0.02em]">{plan.name}</h3>
+              {dark && (
+                <span className="absolute -top-3 left-6 rounded-md bg-amarillo px-2.5 py-1 text-xs font-bold text-noche">Recomendado</span>
               )}
-
-              <h3 className="text-xl font-bold text-slate-900 mb-2">
-                {plan.name}
-              </h3>
-              <p className="text-slate-500 text-sm mb-6">{plan.description}</p>
-
-              <div className="flex items-baseline gap-1 mb-8">
-                <span className="text-4xl font-bold text-slate-900">
-                  ARS ${plan.price}
-                </span>
-                <span className="text-slate-500">/mes</span>
-              </div>
-
-              <ul className="space-y-4 mb-8">
-                {plan.features.map((feature, i) => (
-                  <li
-                    key={i}
-                    className="flex items-center gap-3 text-sm text-slate-600"
-                  >
-                    <svg
-                      className="w-5 h-5 text-green-500 shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                className={`w-full py-3 rounded-xl font-bold transition-all duration-300 ${
-                  plan.highlight
-                    ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:shadow-lg hover:shadow-indigo-500/30"
-                    : "bg-slate-50 text-slate-900 hover:bg-slate-100"
-                }`}
-              >
-                Comenzar Ahora
-              </button>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+            <p className={cn("mt-1 text-sm", dark ? "text-white/75" : "text-noche/75")}>{plan.description}</p>
+
+            <p className="mt-6 flex items-baseline gap-1.5">
+              <span className="text-4xl font-extrabold tracking-[-0.03em]">{formatArs(plan.price)}</span>
+              <span className={cn("text-sm", dark ? "text-white/75" : "text-noche/75")}>
+                {plan.price === 0 ? "para siempre" : "por mes"}
+              </span>
+            </p>
+
+            {/* Límites como en la ficha del plan dentro del sistema */}
+            <dl
+              className={cn(
+                "mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl text-sm",
+                dark ? "bg-white/20" : "bg-white"
+              )}
+            >
+              {LIMIT_LABELS.map(([key, label]) => (
+                <div key={key} className={cn("px-3 py-2.5", dark ? "bg-noche" : "bg-claro")}>
+                  <dt className={cn("text-[11px]", dark ? "text-white/75" : "text-noche/75")}>{label}</dt>
+                  <dd className="mt-0.5 font-bold">{plan.limits[key]}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <ul className="mt-6 flex-1 space-y-2.5 text-sm">
+              {plan.highlights.map((h) => (
+                <li key={h} className="flex gap-2.5">
+                  <Check className={cn("mt-0.5 h-4 w-4 shrink-0", dark ? "text-celeste" : "text-azul")} strokeWidth={2.5} />
+                  <span className={dark ? "font-medium" : "font-medium text-noche"}>{h}</span>
+                </li>
+              ))}
+            </ul>
+
+            {plan.price === 0 ? (
+              <a
+                href={REGISTER_URL}
+                className="mt-8 flex h-11 items-center justify-center rounded-full text-[15px] font-bold text-azul ring-2 ring-inset ring-azul/30 transition-colors hover:ring-azul"
+              >
+                Crear cuenta gratis
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={openDemoModal}
+                className={cn(
+                  "mt-8 flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full text-[15px] font-bold transition-colors",
+                  dark ? "bg-white text-azul hover:bg-claro" : "bg-azul text-white hover:bg-azul-hondo"
+                )}
+              >
+                Solicitar demo <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }

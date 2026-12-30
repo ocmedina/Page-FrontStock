@@ -31,13 +31,13 @@ export async function POST(request: Request) {
 
     // Enviar email usando Resend
     const data = await resend.emails.send({
-      from: 'FrontStock <onboarding@resend.dev>',
+      from: 'Frontstock <onboarding@resend.dev>',
       to: [process.env.CONTACT_EMAIL || 'frontio.web@gmail.com'],
-      subject: 'Nueva Solicitud de Demo - FrontStock',
+      subject: 'Nueva Solicitud de Demo - Frontstock',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #4F46E5;">Nueva Solicitud de Demo</h2>
-          <p>Se ha recibido una nueva solicitud de demo desde el sitio web de FrontStock.</p>
+          <p>Se ha recibido una nueva solicitud de demo desde el sitio web de Frontstock.</p>
           
           <div style="background-color: #F3F4F6; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h3 style="margin-top: 0; color: #1F2937;">Información del Contacto:</h3>
